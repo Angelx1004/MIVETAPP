@@ -1,8 +1,13 @@
-// ---- Sesión ----
+// ============================================
+// seguridad.js (versión SIN Supabase Auth)
+// ============================================
+
+// ---- Sesión local ----
+
 export function getUsuarioActual() {
   try {
     const raw = localStorage.getItem('veterinaryUser');
-    console.log('Usuario actual en localStorage:', raw);  // Verifica si se obtiene correctamente el usuario
+    console.log('Usuario actual en localStorage:', raw);
     return raw ? JSON.parse(raw) : null;
   } catch (e) {
     console.error('Error leyendo usuario de localStorage', e);
@@ -10,30 +15,28 @@ export function getUsuarioActual() {
   }
 }
 
-// Normaliza cualquier rol (para evitar fallos por mayúsculas/minúsculas)
+// Normaliza el rol para evitar errores con mayúsculas/minúsculas
 function normalizarRol(rol) {
   return (rol || '').toString().trim().toLowerCase();
 }
 
-// Obtiene el rol real del usuario sin importar si viene como rolNombre o rol
+// Obtiene el rol del usuario
 function getRolUsuario(user) {
   return normalizarRol(user?.rolNombre || user?.rol);
 }
 
+// ---- Protección de páginas ----
 export function requireLogin(rolesPermitidos = null) {
   const user = getUsuarioActual();
 
-  // Si no hay sesión → fuera
   if (!user) {
     window.location.href = 'login.html';
     return null;
   }
 
-  // Rol real del usuario
   const rolUser = getRolUsuario(user);
 
-  // Si tiene restricciones de rol
-  if (rolesPermitidos && rolesPermitidos.length) {
+  if (rolesPermitidos && rolesPermitidos.length > 0) {
     const permitidos = rolesPermitidos.map(normalizarRol);
 
     if (!permitidos.includes(rolUser)) {
@@ -46,7 +49,7 @@ export function requireLogin(rolesPermitidos = null) {
   return user;
 }
 
-// Helpers
+// ---- Helpers de rol ----
 export function isAdmin(user) {
   return getRolUsuario(user) === 'administrador';
 }
@@ -72,24 +75,24 @@ export function puedeVerMisCitas(user) {
   return isVet(user);
 }
 
-// ---- Logout ----
+// ---- LOGOUT (solo borra sesión local) ----
 export function logout() {
-  console.log('Cerrando sesión...');  // Verifica si la función logout se está ejecutando
+  console.log('Cerrando sesión...');
   localStorage.removeItem('veterinaryUser');
   window.location.href = 'login.html';
 }
 
+// ---- Botón logout ----
 export function wireLogout(selector = '.btn-logout') {
-  document.addEventListener('DOMContentLoaded', () => {
-    const btns = document.querySelectorAll(selector);
-    console.log('Botones encontrados:', btns); // Verifica si el selector encuentra los botones
+  // Ejecutar inmediatamente para cualquier página
+  const btns = document.querySelectorAll(selector);
+  console.log('Botones logout encontrados:', btns);
 
-    btns.forEach(el => {
-      el.addEventListener('click', (e) => {
-        console.log('Clic en el botón de logout'); // Verifica si el clic se detecta
-        e.preventDefault();
-        logout();
-      });
+  btns.forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      console.log('Click en logout');
+      logout();
     });
   });
 }
@@ -100,21 +103,22 @@ export function initRoleUI(userParam = null) {
   if (!user) return;
 
   const rolOriginal = user.rolNombre || user.rol || 'Sin rol';
-  const rolLower    = getRolUsuario(user);
-  const correo      = user.user || user.correo || '';
+  const rolLower = getRolUsuario(user);
+  const correo = user.user || user.correo || '';
 
+  // Ejecutar después de que el DOM esté listo
   document.addEventListener('DOMContentLoaded', () => {
-
-    // chip de usuario
     const indicator = document.querySelector('[data-user-indicator]');
     if (indicator) {
       indicator.textContent = `${rolOriginal} | ${correo}`;
     }
 
-    // menú lateral usando data-roles
     document.querySelectorAll('[data-roles]').forEach(link => {
       const rolesStr = link.getAttribute('data-roles') || '';
-      const roles = rolesStr.split(',').map(normalizarRol).filter(Boolean);
+      const roles = rolesStr
+        .split(',')
+        .map(normalizarRol)
+        .filter(Boolean);
 
       if (roles.length && !roles.includes(rolLower)) {
         link.style.display = 'none';
@@ -123,7 +127,6 @@ export function initRoleUI(userParam = null) {
       }
     });
 
-    // Ajuste especial para linkMascotas
     const linkMascotas = document.querySelector('#linkMascotas');
     if (linkMascotas) {
       if (isVet(user)) {

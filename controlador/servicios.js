@@ -2,6 +2,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 import { requireLogin, initRoleUI } from './seguridad.js';
 
+
 // Solo Administrador / Recepcionista pueden gestionar servicios:
 const usuario = requireLogin(['Administrador', 'Recepcionista']);
 

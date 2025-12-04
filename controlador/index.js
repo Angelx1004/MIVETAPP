@@ -1,19 +1,21 @@
 // controlador/index.js
 import { requireLogin, initRoleUI, wireLogout } from './seguridad.js';
-import { supabase } from './config.js';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+const supabase = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
 
 document.addEventListener('DOMContentLoaded', () => {
+
   // 1) Sesión y UI por rol
   const usuario = requireLogin(['Administrador', 'Recepcionista', 'Veterinario']);
   if (!usuario) return;
 
   initRoleUI(usuario);
-  wireLogout('.btn-logout');
+  wireLogout('.btn-logout'); // activa el botón de cerrar sesión
 
-  // 2) Menú hamburguesa (robusto y sin tocar estilos inline)
+  // 2) Menú hamburguesa
   const btnMenu  = document.querySelector('.menu-toggle');
   const sidebar  = document.querySelector('.sidebar');
-  const backdrop = document.getElementById('backdrop'); // opcional en tu HTML
+  const backdrop = document.getElementById('backdrop');
 
   const syncBackdrop = () => {
     if (!backdrop || !sidebar) return;
@@ -45,12 +47,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3) CRUD simple de Servicios (solo si existen <form> y #list)
+  // 3) CRUD de servicios
   const form  = document.querySelector('form');
   const listEl = document.getElementById('list');
 
   async function loadList() {
-    if (!listEl) return; // no hay lista en esta página
+    if (!listEl) return;
     try {
       const { data: rows, error } = await supabase.from('servicios').select('*').order('id', { ascending: true });
       if (error) throw error;
@@ -94,6 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Agregar servicio
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -112,6 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Inicializar lista (si aplica)
+  // Inicializar lista
   loadList();
 });

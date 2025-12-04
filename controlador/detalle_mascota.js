@@ -2,6 +2,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 import { requireLogin, initRoleUI, wireLogout, isVet, isAdmin } from './seguridad.js';
 
+
 // Veterinario, Recepcionista y Admin pueden ver el detalle
 const usuario       = requireLogin(['Veterinario', 'Recepcionista', 'Administrador']);
 // Vet o Admin pueden editar datos clínicos

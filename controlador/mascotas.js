@@ -28,8 +28,7 @@ const cleanPhone = (s) => (s || '').replace(/[^\d+]/g, '');
 
 // ---------- Carga Razas ----------
 async function cargarRazas() {
-  let res = await sb.from('Razas').select('id, nombre, especie, especie_id');
-  if (res.error) res = await sb.from('razas').select('id, nombre, especie, especie_id');
+  let res = await sb.from('razas').select('id, nombre, especie, especie_id');
   if (res.error) {
     console.error(res.error);
     alert('No se pudieron cargar las razas: ' + res.error.message);

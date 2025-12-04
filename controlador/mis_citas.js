@@ -2,6 +2,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 import { requireLogin, initRoleUI } from './seguridad.js';
 
+
 const usuario = requireLogin(['Veterinario']);
 initRoleUI(usuario);
 const sb = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);

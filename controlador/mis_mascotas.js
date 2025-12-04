@@ -2,6 +2,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 import { requireLogin, initRoleUI, wireLogout } from './seguridad.js';
 
+
 // SOLO veterinarios pueden ver "Mis mascotas"
 const usuario = requireLogin(['Veterinario']);
 initRoleUI(usuario);

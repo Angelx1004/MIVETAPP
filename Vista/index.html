@@ -24,8 +24,8 @@
       </a>
 
       <!-- Mascotas: Admin + Recepcionista + Veterinario -->
-      <a href="mascotas.html" data-roles="Administrador,Recepcionista,Veterinario">
-        <i class="fa-solid fa-dog"></i> Mascotas
+      <a id="linkMascotas" href="mascotas.html" data-roles="Administrador,Recepcionista,Veterinario">
+        <i class="fa-solid fa-dog"></i> <span class="nav-text">Mascotas</span>
       </a>
 
       <!-- Mis Citas: solo Veterinario -->
@@ -50,7 +50,7 @@
 
     <header class="panel-header">
       <div class="header-left">
-        <button class="menu-toggle" type="button">
+        <button class="menu-toggle" type="button" title="Abrir menú">
           <i class="fa-solid fa-bars"></i>
         </button>
 
@@ -80,10 +80,9 @@
       <p>@ Pixel & Byte 2025</p>
     </footer>
   </div>
+
   <script type="module" src="../controlador/config.js"></script>
   <script type="module" src="../controlador/index.js"></script>
-
-
 
 </body>
 

@@ -1,6 +1,7 @@
 // controlador/recepcionpanel.js
 import { requireLogin, initRoleUI, wireLogout } from './seguridad.js';
 
+
 // SOLO pueden entrar Recepcionista y Administrador
 const usuario = requireLogin(['Recepcionista', 'Administrador']);
 initRoleUI(usuario);         

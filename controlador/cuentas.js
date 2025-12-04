@@ -2,6 +2,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 import { requireLogin, initRoleUI, puedeVerCuentas } from './seguridad.js';
 
+
 // =========================
 // 🔐 VALIDAR ACCESO
 // =========================

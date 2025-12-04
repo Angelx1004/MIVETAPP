@@ -1,6 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 import { requireLogin, initRoleUI, isVet } from './seguridad.js';
 
+
 // SOLO Administrador y Veterinario pueden entrar a Clientes
 const usuario = requireLogin(['Administrador','Recepcionista','Veterinario']);
 initRoleUI(usuario);
